@@ -1,10 +1,10 @@
-# SemanticFlow Wordpress Plugin
+# SemanticFrame Wordpress Plugin
 
 # Installation
 
 ### Via le tableau de bord WordPress
 
-1. Téléchargez le fichier : [https://github.com/DELE-CONSULTING/semanticflow-wp-plugin](https://github.com/DELE-CONSULTING/semanticflow-wp-plugin)
+1. Téléchargez le fichier : [https://github.com/DELE-CONSULTING/semanticframe-wp-plugin](https://github.com/DELE-CONSULTING/semanticframe-wp-plugin)
 
 2. Dans WordPress, allez dans **Extensions** → **Ajouter**
 3. Cliquez sur **Téléverser une extension**
@@ -14,7 +14,7 @@
 
 ## Configuration de l'ID du projet
 
-1. Dans votre tableau de bord WordPress, allez dans **Réglages** → **SemanticFlow Tracker**
+1. Dans votre tableau de bord WordPress, allez dans **Réglages** → **SemanticFrame Tracker**
 2. Entrez votre **ID de projet**  dans le champ prévu.
 3. Cliquez sur **Enregistrer les modifications**
 

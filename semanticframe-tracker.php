@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name: SemanticFlow Tracker
- * Plugin URI: https://github.com/DELE-CONSULTING/semanticflow-wp-plugin
- * Description: Semanticflow tracker
+ * Plugin Name: SemanticFrame Tracker
+ * Plugin URI: https://github.com/DELE-CONSULTING/semanticframe-wp-plugin
+ * Description: SemanticFrame tracker
  * Version: 1.2.4
- * Author: SemanticFlow
+ * Author: SemanticFrame
  */
 
 // Prevent direct access
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class SemanticFlow_Tracker {
+class SemanticFrame_Tracker {
     
     private $base_url = 'https://txsipwnsmxemwkgnseqn.supabase.co/functions/v1/track';
     private $project_id = 'xxxxx-xxxx';
@@ -245,7 +245,7 @@ class SemanticFlow_Tracker {
     }
     
     /**
-     * Send tracking data to SemanticFlow
+     * Send tracking data to SemanticFrame
      */
     private function send_tracking_data($data) {
         $args = array(
@@ -261,12 +261,12 @@ class SemanticFlow_Tracker {
     }
 }
 
-new SemanticFlow_Tracker();
+new SemanticFrame_Tracker();
 
 /**
  * Optional: Add admin settings page
  */
-class SemanticFlow_Tracker_Admin {
+class SemanticFrame_Tracker_Admin {
     
     public function __construct() {
         add_action('admin_menu', array($this, 'add_admin_menu'));
@@ -275,17 +275,17 @@ class SemanticFlow_Tracker_Admin {
     
     public function add_admin_menu() {
         add_options_page(
-            'SemanticFlow Tracker Settings',
-            'SemanticFlow Tracker',
+            'SemanticFrame Tracker Settings',
+            'SemanticFrame Tracker',
             'manage_options',
-            'semanticflow-tracker',
+            'semanticframe-tracker',
             array($this, 'settings_page')
         );
     }
     
     public function register_settings() {
         register_setting(
-            'semanticflow_tracker_settings',
+            'semanticframe_tracker_settings',
             'sft_project_id',
             array(
                 'type' => 'string',
@@ -295,7 +295,7 @@ class SemanticFlow_Tracker_Admin {
         );
 
         register_setting(
-            'semanticflow_tracker_settings',
+            'semanticframe_tracker_settings',
             'sft_included_post_types',
             array(
                 'type' => 'array',
@@ -311,7 +311,7 @@ class SemanticFlow_Tracker_Admin {
         );
 
         register_setting(
-            'semanticflow_tracker_settings',
+            'semanticframe_tracker_settings',
             'sft_exclude_url_patterns',
             array(
                 'type' => 'string',
@@ -321,7 +321,7 @@ class SemanticFlow_Tracker_Admin {
         );
 
         register_setting(
-            'semanticflow_tracker_settings',
+            'semanticframe_tracker_settings',
             'sft_enabled_bot_families',
             array(
                 'type' => 'array',
@@ -337,7 +337,7 @@ class SemanticFlow_Tracker_Admin {
         );
 
         register_setting(
-            'semanticflow_tracker_settings',
+            'semanticframe_tracker_settings',
             'sft_ua_allow_list',
             array(
                 'type' => 'string',
@@ -347,7 +347,7 @@ class SemanticFlow_Tracker_Admin {
         );
 
         register_setting(
-            'semanticflow_tracker_settings',
+            'semanticframe_tracker_settings',
             'sft_ua_deny_list',
             array(
                 'type' => 'string',
@@ -360,11 +360,11 @@ class SemanticFlow_Tracker_Admin {
     public function settings_page() {
         ?>
         <div class="wrap">
-            <h1>SemanticFlow Tracker Settings</h1>
+            <h1>SemanticFrame Tracker Settings</h1>
             <form method="post" action="options.php">
                 <?php
-                settings_fields('semanticflow_tracker_settings');
-                do_settings_sections('semanticflow_tracker_settings');
+                settings_fields('semanticframe_tracker_settings');
+                do_settings_sections('semanticframe_tracker_settings');
                 ?>
                 <table class="form-table">
                     <tr>
@@ -373,7 +373,7 @@ class SemanticFlow_Tracker_Admin {
                             <input type="text" name="sft_project_id" 
                                    value="<?php echo esc_attr(get_option('sft_project_id')); ?>" 
                                    class="regular-text" />
-                            <p class="description">Your SemanticFlow project ID.</p>
+                            <p class="description">Your SemanticFrame project ID.</p>
                         </td>
                     </tr>
                     <tr>
@@ -441,15 +441,15 @@ class SemanticFlow_Tracker_Admin {
 
 // Initialize admin settings
 if (is_admin()) {
-    new SemanticFlow_Tracker_Admin();
+    new SemanticFrame_Tracker_Admin();
 }
 
 require 'vendor/plugin-update-checker/plugin-update-checker.php';
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 $myUpdateChecker = PucFactory::buildUpdateChecker(
-	'https://github.com/DELE-CONSULTING/semanticflow-wp-plugin',
+	'https://github.com/DELE-CONSULTING/semanticframe-wp-plugin',
 	__FILE__,
-	'semanticflow-wp-plugin'
+	'semanticframe-wp-plugin'
 );
 $myUpdateChecker->setBranch('main');
