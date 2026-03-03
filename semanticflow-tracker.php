@@ -232,7 +232,7 @@ class SemanticFrame_Tracker {
             // Prefix match on path
             if (strpos($path, $pattern) === 0) {
                 return true;
-            }xf
+            }
             // Substring anywhere in full URL
             if (strpos($url, $pattern) !== false) {
                 return true;
